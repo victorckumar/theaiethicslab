@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Ethics Lab · Boston University</title>
+<meta name="description" content="The AI Ethics Lab is an interdisciplinary group of faculty and students at Boston University working on ethical, psychological, and political questions raised by artificial intelligence.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/meta/favicon-32.png">
+<link rel="apple-touch-icon" href="img/meta/apple-touch-icon.png">
+<meta name="theme-color" content="#1b1616">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&family=Belleza&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: one photograph carries the identity. The home page shows it full-bleed with the name on a BU-red block;
+   inner pages reuse a band of it as a header. Content sits in a label column + reading column grid. */
+:root {
+  --paper: #F7F5F4;
+  --paper-2: #EFEBEA;
+  --ink: #1B1616;
+  --ink-soft: #5D5352;
+  --rule: #E2DBDA;
+  --red: #CC0000;
+  --red-ink: #B00000;
+  --on-red: #FFFFFF;
+  --mono-bg: #E9DEDC;
+  --mono-fg: #8E2A24;
+  --chip-bg: #FFFFFF;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --mark: "Belleza", Optima, Candara, "Segoe UI", sans-serif;
+  --mark-stroke: .02em;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --gutter: clamp(16px, 5vw, 72px);
+  --measure: 40rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151111; --paper-2: #1E1818; --ink: #EFE9E8; --ink-soft: #ABA09F; --rule: #2E2727;
+    --red-ink: #FF6B61; --mono-bg: #2A1F1F; --mono-fg: #F0A49D; --chip-bg: #1E1818; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #151111; --paper-2: #1E1818; --ink: #EFE9E8; --ink-soft: #ABA09F; --rule: #2E2727;
+  --red-ink: #FF6B61; --mono-bg: #2A1F1F; --mono-fg: #F0A49D; --chip-bg: #1E1818; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--red-ink); outline-offset: 3px; }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+.skip { position: absolute; left: .75rem; top: -3rem; z-index: 20; padding: .55rem .9rem; background: #fff; color: #111; font-family: var(--display); font-size: .9rem; border-radius: 4px; }
+.skip:focus { top: .75rem; }
+
+/* ---------- top bar (over photo) ---------- */
+.topbar { text-shadow: 0 1px 10px rgba(0,0,0,.55); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .6rem 2rem;
+  padding-inline: var(--gutter); padding-block: 1.3rem; font-family: var(--display); color: #fff; position: relative; z-index: 2; }
+.wordmark { font-family: var(--mark); font-size: 1.3rem; letter-spacing: -.01em; -webkit-text-stroke: .015em currentColor; text-decoration: none; }
+.wordmark span { white-space: nowrap; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; -webkit-text-stroke: .02em currentColor; opacity: .88; margin-left: .35rem; }
+.topbar ul { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; margin: 0; padding: 0; list-style: none; }
+.topbar ul a { font-size: .98rem; font-weight: 500; text-decoration: none; padding-block: .2rem; border-bottom: 2px solid transparent; transition: border-color .2s; }
+.topbar ul a:hover, .topbar ul a[aria-current="page"] { border-bottom-color: var(--red); }
+.topbar a:focus-visible { outline-color: #fff; }
+
+/* ---------- home hero ---------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: min(86svh, 940px); min-height: 560px;
+  display: grid; grid-template-rows: auto 1fr auto; color: #fff; background: #4a4646; }
+@supports (height: 1svh) { .hero { min-height: max(560px, min(86svh, 940px)); } }
+.photo { position: absolute; inset: 0; z-index: -2; background: #6d6868 url("img/hero.jpg") center 42% / cover no-repeat; }
+/* Title sits directly on the photo: darkest at lower left behind the name, clear by the upper right. */
+.scrim { position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(to bottom, rgba(12,8,8,.55), rgba(12,8,8,0) 22%),
+  linear-gradient(24deg, rgba(12,8,8,.9) 0%, rgba(12,8,8,.72) 30%, rgba(12,8,8,.28) 58%, rgba(12,8,8,.04) 82%, rgba(12,8,8,0) 100%); }
+.name { align-self: end; justify-self: start; margin-inline: var(--gutter); margin-bottom: clamp(1.4rem, 3.4vw, 3rem); max-width: calc(100% - 2 * var(--gutter)); }
+.name::before { content: ""; display: block; width: clamp(3.2rem, 5.3vw, 4.75rem); height: clamp(5px, .42vw, 6px); background: var(--red); margin-bottom: clamp(1.1rem, 1.8vw, 1.6rem); }
+.name h1 { margin: 0; font-family: var(--mark); font-weight: 400; line-height: .95; letter-spacing: -.025em;
+  -webkit-text-stroke: .022em currentColor; paint-order: stroke fill;
+  font-size: clamp(3.3rem, 11vw, 10.5rem); text-shadow: 0 2px 34px rgba(0,0,0,.35); }
+.formerly { margin: clamp(.7rem, 1.2vw, 1.1rem) 0 0 .15em; font-family: var(--mark); font-size: clamp(.9rem, 1.35vw, 1.25rem);
+  letter-spacing: .16em; text-transform: uppercase; -webkit-text-stroke: .02em currentColor; opacity: .95; }
+@media (max-width: 700px) {
+  .hero .scrim, .band .scrim { box-shadow: inset 0 9rem 7rem -5rem rgba(12,8,8,.6); }
+}
+@media (max-width: 600px) {
+  .formerly { font-size: .78rem; letter-spacing: .08em; }
+  .scrim { background: linear-gradient(to bottom, rgba(12,8,8,.6), rgba(12,8,8,0) 28%),
+    linear-gradient(to top, rgba(12,8,8,.9) 0%, rgba(12,8,8,.66) 38%, rgba(12,8,8,.1) 70%, rgba(12,8,8,0) 100%); }
+}
+.credit a { text-decoration: none; }
+.credit a:hover { text-decoration: underline; }
+.credit { text-wrap: balance; justify-self: end; margin: 0; padding: 0 var(--gutter) .9rem; font-family: var(--display); font-size: .72rem; letter-spacing: .04em;
+  opacity: .9; text-shadow: 0 1px 8px rgba(0,0,0,.7); text-align: right; }
+
+/* ---------- inner page header band ---------- */
+.band { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: #4a4646; }
+.band .photo { background-position: var(--pos, center 40%); }
+.band .scrim { background:
+  linear-gradient(to bottom, rgba(12,8,8,.55), rgba(12,8,8,0) 40%),
+  linear-gradient(20deg, rgba(12,8,8,.86) 0%, rgba(12,8,8,.6) 32%, rgba(12,8,8,.18) 62%, rgba(12,8,8,0) 90%); }
+.band-title { margin: clamp(3rem, 9vw, 6.5rem) var(--gutter) clamp(1.6rem, 3.6vw, 2.8rem); }
+.band-title::before { content: ""; display: block; width: clamp(2.6rem, 4vw, 3.6rem); height: 5px; background: var(--red); margin-bottom: clamp(.9rem, 1.4vw, 1.2rem); }
+.band-title h1 { margin: 0; font-family: var(--mark); font-weight: 400; line-height: 1; letter-spacing: -.02em;
+  -webkit-text-stroke: .022em currentColor; paint-order: stroke fill; font-size: clamp(2.7rem, 6.6vw, 5.6rem); text-shadow: 0 2px 28px rgba(0,0,0,.35); }
+
+/* ---------- sections ---------- */
+main { padding-inline: var(--gutter); padding-bottom: clamp(3.5rem, 8vw, 6rem); }
+main > .section:last-child { padding-bottom: 0; }
+.section { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 4vw, 4rem);
+  max-width: 68rem; padding-block: clamp(2.6rem, 6vw, 4.5rem); border-top: 1px solid var(--rule); }
+.section:first-child { border-top: 0; }
+.label { margin: .35rem 0 0; font-family: var(--display); font-size: .76rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--red-ink); font-stretch: 110%; }
+.label-note { margin: .45rem 0 0; font-family: var(--display); font-size: .74rem; color: var(--ink-soft); line-height: 1.45; }
+.body { min-width: 0; }
+.prose { max-width: var(--measure); display: grid; gap: 1.05rem; }
+.prose p { margin: 0; }
+.lede { font-size: clamp(1.12rem, 1.5vw, 1.32rem); line-height: 1.55; text-wrap: pretty; }
+.latest, .involve { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.8rem clamp(1.5rem, 4vw, 3.5rem); max-width: 62rem; }
+.involve { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.involve p { margin: .3rem 0 0; line-height: 1.55; }
+.lh { margin: 0 0 .7rem; font-family: var(--mark); font-weight: 400; -webkit-text-stroke: var(--mark-stroke) currentColor; font-size: 1.35rem; line-height: 1.2; }
+.lpubs, .levs { margin: 0 0 .9rem; padding: 0; list-style: none; display: grid; gap: .85rem; }
+.lt { display: block; font-size: 1.04rem; line-height: 1.35; font-weight: 600; text-wrap: pretty; }
+a.lt { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 25%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a.lt:hover { text-decoration: underline; text-decoration-color: var(--red); }
+.lm { display: block; margin-top: .15rem; font-family: var(--display); font-size: .8rem; color: var(--ink-soft); line-height: 1.4; }
+.more { font-family: var(--display); font-size: .86rem; font-weight: 600; color: var(--red-ink); text-decoration: none; }
+.more::after { content: " →"; }
+.more:hover { text-decoration: underline; }
+.ack { font-family: var(--display); font-size: .78rem; line-height: 1.5; color: var(--ink-soft); }
+.h { margin: 0 0 .4rem; font-family: var(--mark); font-weight: 400; -webkit-text-stroke: var(--mark-stroke) currentColor; font-size: clamp(1.5rem, 2.4vw, 1.95rem); line-height: 1.2; text-wrap: balance; }
+.meta { font-family: var(--display); font-size: .86rem; color: var(--ink-soft); line-height: 1.5; }
+.intro { max-width: var(--measure); margin: 0 0 1.6rem; color: var(--ink-soft); font-size: 1.02rem; }
+
+/* ---------- filter chips ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+.chip { font: 500 .86rem/1 var(--display); color: var(--ink); background: var(--chip-bg); border: 1px solid var(--rule); border-radius: 999px;
+  padding: .55rem .95rem; cursor: pointer; transition: border-color .15s, background .15s; }
+.chip:hover { border-color: var(--ink-soft); }
+.chip[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--on-red); }
+.count { font-family: var(--display); font-size: .8rem; color: var(--ink-soft); margin: -1.2rem 0 1.6rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- members ---------- */
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); gap: 2rem 1.3rem; margin: 0; padding: 0; list-style: none; }
+.person { display: grid; gap: .7rem; align-content: start; }
+.person .face { aspect-ratio: 1; width: 100%; height: auto; max-width: 100%; object-fit: cover; background: var(--paper-2); }
+.mono { aspect-ratio: 1; width: 100%; display: grid; place-items: center; background: var(--mono-bg); color: var(--mono-fg);
+  font-family: var(--mark); font-weight: 400; -webkit-text-stroke: .03em currentColor; font-size: clamp(2rem, 3.8vw, 2.8rem); letter-spacing: .02em; }
+.person .who { font-family: var(--mark); font-weight: 400; -webkit-text-stroke: var(--mark-stroke) currentColor; font-size: 1.22rem; line-height: 1.2; }
+.person .who a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.person .who a:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.person .role { display: block; margin: .15rem 0 .1rem; font-family: var(--display); font-size: .75rem; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--red-ink); }
+.person .title { font-size: .93rem; line-height: 1.45; color: var(--ink-soft); }
+.alumni { columns: 2 17rem; column-gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
+.alumni li { break-inside: avoid; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+.alumni b { font-family: var(--mark); font-weight: 400; -webkit-text-stroke: var(--mark-stroke) currentColor; font-size: 1.1rem; }
+.alumni span { display: block; font-size: .88rem; color: var(--ink-soft); line-height: 1.4; }
+
+/* ---------- publications ---------- */
+.year { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); max-width: 68rem;
+  padding-block: 1.6rem 1rem; border-top: 1px solid var(--rule); }
+.year-num { margin: .2rem 0 0; font-family: var(--mark); font-weight: 400; -webkit-text-stroke: .03em currentColor; font-size: 2.2rem; line-height: 1; color: var(--red-ink); font-variant-numeric: tabular-nums; }
+.pubs { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.35rem; max-width: 46rem; }
+.pub .t { font-size: 1.12rem; line-height: 1.35; font-weight: 600; text-wrap: pretty; }
+.pub .t a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 25%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; background-image: linear-gradient(var(--red), var(--red)); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .25s; }
+.pub .t a:hover { background-size: 100% 2px; }
+.pub .a { margin-top: .2rem; font-size: .95rem; }
+.pub .a .m { font-weight: 600; }
+.pub .v { margin-top: .15rem; font-family: var(--display); font-size: .82rem; color: var(--ink-soft); }
+.pub .v i { font-family: var(--serif); font-size: .92rem; }
+.tag { display: inline-block; margin-left: .35rem; padding: .12rem .45rem; border: 1px solid var(--rule); border-radius: 3px; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; vertical-align: 1px; }
+
+/* ---------- events ---------- */
+.term { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: .8rem clamp(1.5rem, 4vw, 4rem); max-width: 68rem;
+  padding-block: 1.7rem; border-top: 1px solid var(--rule); }
+.term-name { margin: 0; font-family: var(--mark); font-weight: 400; -webkit-text-stroke: var(--mark-stroke) currentColor; font-size: 1.35rem; line-height: 1.2; }
+.term-note { margin-top: .3rem; font-family: var(--display); font-size: .78rem; color: var(--ink-soft); line-height: 1.4; }
+.era { max-width: 68rem; margin: 2.4rem 0 0; padding: .9rem 0 1rem; border-top: 3px solid var(--red); font-family: var(--display); }
+.era b { display: block; font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--red-ink); font-stretch: 110%; }
+.era span { font-size: .88rem; color: var(--ink-soft); }
+.items { margin: 0; padding: 0; list-style: none; display: grid; gap: 1.7rem; max-width: 50rem; }
+.ev { display: grid; grid-template-columns: 4rem minmax(0, 1fr) 4.4rem; gap: 0 1.3rem; align-items: start; }
+.date { font-family: var(--display); font-weight: 700; font-size: .84rem; line-height: 1.3; font-variant-numeric: tabular-nums; padding-top: .15rem; }
+.date span { display: block; font-weight: 500; font-size: .72rem; color: var(--ink-soft); }
+.ev-tag { display: block; margin-bottom: .25rem; font-family: var(--display); font-size: .75rem; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--red-ink); }
+.ev .who { font-family: var(--mark); font-weight: 400; -webkit-text-stroke: var(--mark-stroke) currentColor; font-size: 1.08rem; line-height: 1.3; }
+.ev .aff { font-weight: 400; color: var(--ink-soft); }
+.ev .t { margin-top: .15rem; font-size: 1.06rem; line-height: 1.4; text-wrap: pretty; }
+.ev .note { margin-top: .2rem; font-family: var(--display); font-size: .75rem; color: var(--ink-soft); }
+.ev .ct { margin: 0; font-family: var(--mark); font-weight: 400; -webkit-text-stroke: var(--mark-stroke) currentColor; font-size: 1.45rem; line-height: 1.2; text-wrap: balance; }
+.prog { margin: .55rem 0 0; padding: 0; list-style: none; display: grid; gap: .35rem; }
+.prog li { font-size: .93rem; line-height: 1.4; }
+.prog b { font-family: var(--mark); font-weight: 400; -webkit-text-stroke: var(--mark-stroke) currentColor; font-size: 1rem; }
+.thumb { display: block; border: 1px solid var(--rule); background: var(--paper-2); transition: transform .2s; }
+.thumb:hover { transform: translateY(-2px); }
+.thumb img { width: 100%; height: auto; }
+.thumb:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.lb { padding: 0; border: 0; margin: 0; width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; background: transparent; color: #fff; overflow: hidden; }
+.lb::backdrop { background: rgba(10, 7, 7, .9); }
+.lb-bar { position: fixed; inset: 0 0 auto 0; z-index: 2; display: flex; align-items: center; gap: 1.2rem; padding: .7rem .8rem .7rem var(--gutter);
+  font-family: var(--display); font-size: .86rem; background: linear-gradient(rgba(10,7,7,.85), rgba(10,7,7,0)); }
+.lb-cap { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-bar a { color: #fff; }
+.lb-x { flex: none; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.lb-x:hover { background: rgba(255,255,255,.22); }
+.lb-body { width: 100%; height: 100%; overflow: auto; display: grid; place-items: center; padding: 4rem 1rem 1rem; }
+.lb-body img { max-width: 100%; max-height: calc(100vh - 5rem); width: auto; height: auto; cursor: zoom-in; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.lb-body.zoomed { place-items: start center; }
+.lb-body.zoomed img { max-width: none; max-height: none; cursor: zoom-out; }
+html.lb-open { overflow: hidden; }
+
+/* ---------- footer ---------- */
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; }
+.foot-row b { font-weight: 600; color: var(--ink); }
+.foot-small { margin: .7rem 0 0; max-width: 62rem; font-size: .74rem; line-height: 1.5; }
+.foot { display: block; margin-inline: var(--gutter); margin-top: 2rem;
+  padding-block: 1.4rem 2.2rem; border-top: 1px solid var(--rule); font-family: var(--display); font-size: .8rem; color: var(--ink-soft); }
+.foot a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 2px; }
+.foot a:hover { color: var(--ink); }
+
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .section, .year, .term { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .label { margin: 0; }
+  .ev { grid-template-columns: 3.4rem minmax(0, 1fr) 3.3rem; gap: 0 .9rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style><link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
+<link rel="canonical" href="https://theaiethicslab.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Ethics Lab">
+<meta property="og:title" content="AI Ethics Lab · Boston University">
+<meta property="og:description" content="The AI Ethics Lab is an interdisciplinary group of faculty and students at Boston University working on ethical, psychological, and political questions raised by artificial intelligence.">
+<meta property="og:url" content="https://theaiethicslab.com/">
+<meta property="og:image" content="https://theaiethicslab.com/img/meta/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Ethics Lab, Boston University">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="photo" role="img" aria-label="Backlit translucent cups massed into rounded, cell-like forms"></div>
+  <div class="scrim"></div>
+  <nav class="topbar" aria-label="Site"><a class="wordmark" href="./">AI Ethics Lab <span>· Boston University</span></a><ul><li><a href="publications.html">Publications</a></li><li><a href="members.html">Members</a></li><li><a href="events.html">Events</a></li></ul></nav>
+  <div class="name"><h1>AI Ethics Lab</h1><p class="formerly">formerly the Mind and Morality Lab</p></div>
+  <p class="credit"><a href="https://dstar.photodeck.com/">Photograph by Daniel Star of an artwork by Tara Donovan</a></p>
+</header>
+<main id="main">
+  <section class="section" id="about">
+    <h2 class="label">About</h2>
+    <div class="body prose"><p class="lede">The AI Ethics Lab is an interdisciplinary group of faculty and students at Boston University working on ethical, psychological, and political questions raised by artificial intelligence.</p><p class="">Members workshop projects at regular lab meetings, and sometimes write collaborative essays together. The lab began in 2017 as the Mind and Morality Lab and has hosted a talk series and conferences ever since.</p><p>To find out about future events, join the mailing list by writing to <a href="mailto:vckumar@bu.edu?subject=AI%20Ethics%20Lab%20mailing%20list">vckumar@bu.edu</a>.</p></div>
+  </section>
+  <section class="section" id="latest">
+    <h2 class="label">Latest</h2>
+    <div class="body latest">
+      <div><h3 class="lh">Recent writing</h3><ul class="lpubs"><li><a class="lt" href="https://thederektatus.substack.com/p/the-accelerating-war-against-ai-powered">The Accelerating War against AI-Powered Cheaters</a><span class="lm">Derek Anderson · The Derektatus · Nov 25, 2026</span></li><li><a class="lt" href="https://www.irreview.org/opinions/2026/11/10/another-vote-for-the-eu-ai-act-the-risk-based-pro-innovation-approach-to-ai-regulation">Another Vote for the EU AI Act: The Risk-Based, Pro-Innovation Approach to AI Regulation</a><span class="lm">Emilia Lacy · International Relations Review · Nov 10, 2026</span></li><li><a class="lt" href="https://openquestionsblog.substack.com/p/ai-is-killing-higher-ed-heres-how">AI Is Killing Higher Ed. Here’s How to Save It.</a><span class="lm">Victor Kumar · Open Questions · Oct 19, 2026</span></li></ul><a class="more" href="publications.html">All publications</a></div>
+      <div><h3 class="lh">Recent events</h3><ul class="levs"><li><span class="lt">AI and Academic Freedom</span><span class="lm">Derek Anderson (BU) · Talk · Dec 1, 2026</span></li><li><span class="lt">An Ethics Ecosystem for AI</span><span class="lm">John Basl (Northeastern) · Talk · Nov 3, 2026</span></li><li><span class="lt">The Moral and Epistemic Harms of AI Sycophancy</span><span class="lm">Cody Turner (Bentley) · Talk · Oct 6, 2026</span></li></ul><a class="more" href="events.html">All events</a></div>
+    </div>
+  </section>
+  <section class="section" id="project">
+    <div><h2 class="label">Current project</h2><p class="label-note">PPE Research Consortium grant, funded by the John Templeton Foundation · 2026–2028</p></div>
+    <div class="body prose">
+      <div><h3 class="h">Techno-Tribalism: Political Polarization in the Age of AI</h3><div class="meta">Victor Kumar (PI), Derek Anderson, Josh May, Rachel McKinney</div></div>
+      <p>Political tribalism and artificial intelligence are transforming modern life in democratic states. They’re now colliding.</p><p>Techno-Tribalism blends philosophical analysis and social science to investigate how political conflict and partisan identity interact with AI and related information technologies.</p><p>Techno-Tribalism is a project in public-facing PPE. This is vital as society deals with explosive political and technological challenges. The lab will produce essays for newspapers, magazines, and Substack—changing how the public understands AI and politics.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
